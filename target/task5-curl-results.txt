@@ -1,0 +1,38 @@
+PORT=56748
+
+### POST /users register Riya
+$ curl -X POST http://localhost:56748/users -H 'Content-Type: application/json' -d '{"name":"Riya Sen","upiId":"riya@payflow","balance":9000}'
+{"id":1,"name":"Riya Sen","upiId":"riya@payflow","balance":9000.0}
+
+### POST /users register Aarav
+$ curl -X POST http://localhost:56748/users -H 'Content-Type: application/json' -d '{"name":"Aarav Sharma","upiId":"aarav@payflow","balance":15000}'
+{"id":2,"name":"Aarav Sharma","upiId":"aarav@payflow","balance":15000.0}
+
+### GET /users
+$ curl http://localhost:56748/users
+[{"id":1,"name":"Riya Sen","upiId":"riya@payflow","balance":9000.0},{"id":2,"name":"Aarav Sharma","upiId":"aarav@payflow","balance":15000.0}]
+
+### GET /users/1
+$ curl http://localhost:56748/users/1
+{"id":1,"name":"Riya Sen","upiId":"riya@payflow","balance":9000.0}
+
+### POST /transactions send money
+$ curl -X POST http://localhost:56748/transactions -H 'Content-Type: application/json' -d '{"senderUpiId":"riya@payflow","receiverUpiId":"aarav@payflow","amount":500}'
+{"id":1,"senderUpiId":"riya@payflow","receiverUpiId":"aarav@payflow","amount":500.0}
+
+### GET /users/upi/riya@payflow
+$ curl http://localhost:56748/users/upi/riya%40payflow
+{"id":1,"name":"Riya Sen","upiId":"riya@payflow","balance":9000.0}
+
+### GET /users/balance-above/10000
+$ curl http://localhost:56748/users/balance-above/10000
+[{"id":2,"name":"Aarav Sharma","upiId":"aarav@payflow","balance":15000.0}]
+
+### POST /users/without-request-body demo
+$ curl -X POST http://localhost:56748/users/without-request-body -H 'Content-Type: application/json' -d '{"name":"No Body Demo","upiId":"nobody@payflow","balance":100}'
+{"id":null,"name":null,"upiId":null,"balance":null}
+
+### Controller println output
+POST /users with @RequestBody: User{id=null, name='Riya Sen', upiId='riya@payflow', balance=9000.0}
+POST /users with @RequestBody: User{id=null, name='Aarav Sharma', upiId='aarav@payflow', balance=15000.0}
+POST /users/without-request-body without @RequestBody: User{id=null, name='null', upiId='null', balance=null}
